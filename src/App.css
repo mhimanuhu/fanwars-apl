@@ -1,0 +1,183 @@
+/* FanWar — Global Styles */
+:root {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface2: #1e1e1e;
+  --surface3: #2a2a2a;
+  --border: #1f1f1f;
+  --blue: #8ab4f8;
+  --green: #81c995;
+  --red: #f28b82;
+  --yellow: #fdd663;
+  --text: #e8eaed;
+  --muted: #6b7280;
+  --font: 'Google Sans', system-ui, -apple-system, sans-serif;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --max-w: 480px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  overscroll-behavior: none;
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100dvh;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUpFull {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px var(--glow-color, #fdd66360); }
+  50%       { box-shadow: 0 0 40px var(--glow-color, #fdd66380), 0 0 60px var(--glow-color, #fdd66340); }
+}
+@keyframes scaleIn {
+  0%   { transform: scale(0.82); opacity: 0; }
+  65%  { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes bounceIn {
+  0%   { transform: scale(0) rotate(-10deg); opacity: 0; }
+  60%  { transform: scale(1.25) rotate(5deg); opacity: 1; }
+  80%  { transform: scale(0.92) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes zoomIn {
+  0%   { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes teamExplode {
+  0%   { transform: scale(0.8); opacity: 0; }
+  40%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes timerShrink {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+@keyframes confetti {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translateY(-80px) rotate(360deg) scale(0.5); opacity: 0; }
+}
+@keyframes googleMeetReaction {
+  0% {
+    transform: translateY(100dvh) scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+    transform: translateY(85dvh) scale(1.1) rotate(var(--rot-mid, 12deg));
+  }
+  45% {
+    transform: translateY(45dvh) translateX(var(--sway-x, 28px)) scale(1.15) rotate(var(--rot-end, -12deg));
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-12dvh) translateX(var(--sway-x-end, -24px)) scale(0.4) rotate(var(--rot-final, 18deg));
+    opacity: 0;
+  }
+}
+@keyframes warGlow {
+  0%,100% { text-shadow: 0 0 20px currentColor; }
+  50%     { text-shadow: 0 0 40px currentColor, 0 0 80px currentColor; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-7px); }
+}
+
+/* ── Shared Components ── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 14px 20px; border: none; border-radius: 12px;
+  font-family: var(--font); font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s, box-shadow 0.15s;
+  user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--blue); color: #0f0f0f; }
+.btn-primary:hover { box-shadow: 0 4px 20px rgba(138,180,248,0.35); }
+
+.label-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--blue);
+}
+
+/* ── Shimmer ── */
+.shimmer {
+  background: linear-gradient(90deg, var(--surface2) 25%, var(--surface3) 50%, var(--surface2) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* ── Screen transitions ── */
+.screen-enter { animation: fadeIn 0.3s ease both; }
+
+/* ── Hide scrollbar ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Desktop Haptics Disclaimer Banner */
+.desktop-disclaimer-banner {
+  display: none; /* Hidden by default on mobile phones/smaller screens */
+}
+
+@media (min-width: 769px) {
+  .desktop-disclaimer-banner {
+    display: block;
+    background: rgba(253, 214, 99, 0.1);
+    border: 1.5px dashed rgba(253, 214, 99, 0.35);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 12px 14px 4px;
+    font-size: 11.5px;
+    color: #fdd663;
+    line-height: 1.5;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.4s ease both;
+  }
+}
